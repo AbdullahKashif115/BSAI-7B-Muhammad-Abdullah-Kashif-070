@@ -1,0 +1,92 @@
+Week 7 Task A audit
+Abdullah | Roll no. 070
+
+[district_transit.csv (raw)]
+dtypes: {'code': 'object', 'district': 'object', 'population': 'int64', 'households': 'int64', 'area_km2': 'float64', 'lon': 'float64', 'lat': 'float64', 'income_pc_usd': 'int64', 'stops': 'int64', 'road_km': 'float64', 'boardings_annual': 'int64', 'fare_concession_pct': 'float64', 'vehicles_registered': 'int64'}
+rows=25; duplicate rows=0
+code unique=25 of 25
+GeoJSON join misses before repair: 3
+district join misses after repair: []
+district population=57,857,000; households=8,908,512
+district boardings=873,564,130; boardings/1000=4683-30655
+concession pct range=20.9-42.6
+road_km usable=22 of 24
+
+[routes.csv (raw)]
+dtypes: {'route_id': 'object', 'mode': 'object', 'corridor': 'object', 'length_km': 'float64', 'stops': 'int64', 'fleet': 'int64', 'districts_served': 'object', 'boardings_annual': 'int64', 'punctuality_pct': 'float64', 'crowding_index': 'float64', 'cost_recovery_pct': 'float64', 'subsidy_pkr_per_trip': 'float64'}
+rows=36; duplicate rows=0
+route_id unique=36 of 36
+routes modes after repair: {'Bus': 22, 'BRT': 6, 'Metro': 4, 'Ferry': 4}
+punctuality usable=33 range=62.9-98.8
+cost_recovery codes (0)=2
+route boardings=873,564,820
+district attribution overlap factor=3.096; units_multi=28; max_parts=4
+
+[ridership_daily.csv (raw)]
+dtypes: {'date': 'object', 'mode': 'object', 'trips_scheduled': 'int64', 'trips_operated': 'int64', 'trips_on_time': 'int64', 'boardings': 'int64', 'delay_minutes': 'int64'}
+rows=2159; duplicate rows=23
+dates: main=1774; non-main=385; day-first parsed=385; parse failures=0
+slots nobody ever filed in raw file=63
+impossible rows=7
+exact resubmissions removed=30
+reporting span=2025-04-01 -> 2026-09-30; slots missing after cleaning=70
+daily rows after cleaning=2122
+
+[fare_revenue.csv (raw)]
+dtypes: {'month': 'object', 'mode': 'object', 'ticket_type': 'object', 'trips': 'int64', 'revenue_pkr': 'int64'}
+rows=288; duplicate rows=0
+fare rows=288; total rows=72; sum-all pct=200.0; reconciles=True
+fare journeys=934,051,014; revenue=36,669,953,119
+
+[channel_conflicts]
+{
+  "conflicts": {},
+  "redundant": {
+    "mode": [
+      "x",
+      "hue"
+    ]
+  },
+  "positional": {
+    "x": [
+      "date",
+      "longitude",
+      "month",
+      "mode"
+    ],
+    "y": [
+      "punctuality",
+      "latitude",
+      "journeys"
+    ]
+  },
+  "channels_used": {
+    "x": [
+      "date",
+      "longitude",
+      "month",
+      "mode"
+    ],
+    "y": [
+      "punctuality",
+      "latitude",
+      "journeys"
+    ],
+    "hue": [
+      "mode"
+    ],
+    "lightness": [
+      "boardings_per_1000"
+    ]
+  },
+  "ok": true
+}
+
+[cvd_report]
+deutan simulation
+  #0072B2  ->  #3B67B1
+  #D55E00  ->  #9E8C00
+  #009E73  ->  #8A8676
+  #CC79A7  ->  #9498A5
+  #D55E00  ->  #9E8C00
+  #9AA7B4  ->  #9FA4B4
