@@ -1,0 +1,8 @@
+participant,stimulus,panel,lines_drawn,true_groups,perceived_groups,reason
+abdullah,connection_no_lines,connection,False,24,3,4
+abdullah,connection,connection,True,24,4,4
+abdullah,enclosure,enclosure,False,4,4,colour
+abdullah,similarity,similarity,False,4,4,
+abdullah,closure,closure,False,2,3,34
+abdullah,continuity,continuity,False,2,3,1
+abdullah,proximity,proximity,False,4,1,1
