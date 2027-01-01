@@ -1,0 +1,12 @@
+Abdullah, roll 070
+A1 design-matrix audit
+matrix1 shape/rank (1400, 13)/13
+matrix2 shape/rank/rank_deficiency (1400, 14)/13/1
+matrix3 shape/rank (1400, 4)/4
+A2 dummy trap: intercept - region=East - region=North - region=South - region=West = 0
+np.linalg.inv(X.T@X) does not raise; it returns a numerically large, unstable inverse.
+The SVD sees the exact four-way dummy dependency; pairwise correlations cannot.
+A3 rule: exclude target parts, their arithmetic components, and post-outcome columns.
+Use measured/pre-outcome columns only; if kind is absent, inspect provenance and time of recording.
+income sd=248606.16; bmi sd=4.6883
+scale ratio=53027x
